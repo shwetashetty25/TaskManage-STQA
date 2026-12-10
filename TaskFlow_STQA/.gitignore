@@ -1,0 +1,13 @@
+target/
+**/config.properties
+**/.env
+**/.env.*
+!**/.env.example
+node_modules/
+cypress/videos/
+cypress/screenshots/
+cypress/downloads/
+.idea/
+.vscode/
+*.iml
+.DS_Store
