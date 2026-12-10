@@ -1,0 +1,68 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo 'Checking out project from GitHub'
+                checkout scm
+            }
+        }
+
+        stage('Setup Environment') {
+            steps {
+                sh '''
+                    export JAVA_HOME=$(/usr/libexec/java_home -v 23)
+                    export PATH="$JAVA_HOME/bin:/opt/homebrew/bin:$PATH"
+
+                    echo "Java Version:"
+                    java -version
+
+                    echo "Maven Version:"
+                    mvn -version
+                '''
+            }
+        }
+
+        stage('Setup Test Credentials') {
+            steps {
+                withCredentials([
+                    file(credentialsId: 'taskflow-test-config',
+                         variable: 'TEST_CONFIG')
+                ]) {
+                    sh '''
+                        mkdir -p src/test/resources
+                        cp "$TEST_CONFIG" src/test/resources/config.properties
+                    '''
+                }
+            }
+        }
+
+        stage('Run Selenium Tests') {
+            steps {
+                sh '''
+                    export JAVA_HOME=$(/usr/libexec/java_home -v 23)
+                    export PATH="$JAVA_HOME/bin:/opt/homebrew/bin:$PATH"
+
+                    mvn clean test
+                '''
+            }
+        }
+    }
+
+    post {
+        always {
+            junit testResults: 'target/surefire-reports/TEST-*.xml',
+                  allowEmptyResults: true
+        }
+
+        success {
+            echo 'All Selenium tests completed successfully!'
+        }
+
+        failure {
+            echo 'Pipeline failed. Check the Console Output.'
+        }
+    }
+}
