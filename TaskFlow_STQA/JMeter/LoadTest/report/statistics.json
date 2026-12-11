@@ -1,0 +1,34 @@
+{
+  "Total" : {
+    "transaction" : "Total",
+    "sampleCount" : 100,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 137.26999999999998,
+    "medianResTime" : 42.5,
+    "minResTime" : 6.0,
+    "maxResTime" : 2291.0,
+    "pct1ResTime" : 235.60000000000002,
+    "pct2ResTime" : 1067.049999999997,
+    "pct3ResTime" : 2286.3099999999977,
+    "throughput" : 4.078303425774878,
+    "receivedKBytesPerSec" : 5.858578456362153,
+    "sentKBytesPerSec" : 0.5058052100326265
+  },
+  "Open TaskFlow Homepage" : {
+    "transaction" : "Open TaskFlow Homepage",
+    "sampleCount" : 100,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 137.26999999999998,
+    "medianResTime" : 42.5,
+    "minResTime" : 6.0,
+    "maxResTime" : 2291.0,
+    "pct1ResTime" : 235.60000000000002,
+    "pct2ResTime" : 1067.049999999997,
+    "pct3ResTime" : 2286.3099999999977,
+    "throughput" : 4.078303425774878,
+    "receivedKBytesPerSec" : 5.858578456362153,
+    "sentKBytesPerSec" : 0.5058052100326265
+  }
+}
